@@ -12,6 +12,7 @@ author: "Pietro Peerani"
 Dalla figura si può notare un grosso problema tipico degli anelli fisici puri: se il cavo si interrompe in un qualsiasi punto o una macchina si guasta, l'intero ring si interrompe e la comunicazione diviene impossibile. Per superare tale ostacolo è stata adottata una nuova architettura basata su un concentratore chiamato **wire center**, più comunemente noto come **MAU (*Multistation Access Unit*)**. 
 
 L'introduzione del MAU separa la struttura fisica del cablaggio dal funzionamento del protocollo:
+
 - **Topologia fisica a stella:** tutte le stazioni sono collegate centralmente al wire center tramite cavi dedicati (con doppia linea di trasmissione e ricezione per garantire il flusso dei dati in ingresso e in uscita), facilitando la gestione e l'espansione del cablaggio.
 - **Topologia logica ad anello:** internamente, il MAU instrada i segnali in modo che il token continui a passare sequenzialmente da una stazione all'altra, mantenendo intatto il comportamento ad anello.
 
@@ -23,7 +24,7 @@ La tecnologia Token Ring è diventata ampiamente utilizzata, in particolare in a
 
 Sono entrambe tecnologie utilizzate per collegare più computer all'interno di una rete LAN. La differenza principale riguarda il modo in cui i computer comunicano e si dividono il canale di trasmissione.
 Nel modello token ring a differenza dell'ethernet il computer deve attendere la ricezione di un token prima di trasmettere. Questa pratica permette di ridurre le collisioni a zero.
-Nonostante ciò Ethernet ha avuto piu successo principalemente per 3 motivi:
+Nonostante ciò Ethernet ha avuto più successo principalmente per 3 motivi:
 
 1. costo inferiore
 2. maggiore semplicità
@@ -33,7 +34,7 @@ Nonostante ciò Ethernet ha avuto piu successo principalemente per 3 motivi:
 
 Il processo di trasmissione dei dati opera come segue:
 
-1. il token passa continuamente da una macchina all'altra nell'anello. Finché è libero permette ad un computer di trasmettere.
+1. il token passa continuamente da una macchina all'altra nell'anello. Finché è libero permette a un computer di trasmettere.
 2. quando un computer vuole inviare un messaggio intercetta il token libero, lo contrassegna come occupato e inserisce al suo interno i dati da trasmettere e l'indirizzo del destinatario.
 3. il frame passa da una macchina all'altra. Ogni computer controlla l'indirizzo del destinatario. Se non è il destinatario inoltra il pacchetto al computer successivo.
 4. quando il pacchetto raggiunge il computer destinatario, quest'ultimo copia i dati e modifica il frame per segnalare che il messaggio è stato ricevuto e copiato.
@@ -94,9 +95,9 @@ Il token IEEE 802.5 è composto da 3 byte (24 bit).
 \end{tikzpicture}
 \end{center}
 
-- SD: indica l'inizio del token
-- AC: contiene le informazioni di controllo priorità
-- ED: indica la fine del token
+- `SD`: indica l'inizio del token
+- `AC`: contiene le informazioni di controllo priorità
+- `ED`: indica la fine del token
 
 #### Access Control (AC)
 
@@ -127,10 +128,10 @@ Il token IEEE 802.5 è composto da 3 byte (24 bit).
 \end{tikzpicture}
 \end{center}
 
-- `P0`, `P1`, `P2` indicano la priorità del token o del pacchetto.
-- `T` distingue un token da un pacchetto (T=0 token libero, T=1 pacchetto).
-- `M` è usato da una particolare stazione denominata Monitor Station per evitare che il frame continui a circolare indefinitivamente sul ring.
-- `R0`, `R1`, `R2` bit che permettono la prenotazione del token con una priorità.
+- `P0`, `P1`, `P2`: indicano la priorità del token o del pacchetto.
+- `T`: distingue un token da un pacchetto (T=0 token libero, T=1 pacchetto).
+- `M`: è usato da una particolare stazione denominata Monitor Station per evitare che il frame continui a circolare indefinitivamente sul ring.
+- `R0`, `R1`, `R2`: bit che permettono la prenotazione del token con una priorità.
 
 ### Frame
 
@@ -191,12 +192,12 @@ Una stazione che rileva il token ed ha qualcosa da trasmettere, verifica che il 
 - FC: è un byte che identifica la tipologia del frame
 - DA: indirizzo MAC del destinatario
 - SA: indirizzo MAC del mittente
-- RI: è un campo opzionale che può ranggiungere i 30 byte e viene utilizzato quando il mittente specifica il percorso che il frame deve seguire attraverso i bridge della rete
+- RI: è un campo opzionale che può raggiungere i 30 byte e viene utilizzato quando il mittente specifica il percorso che il frame deve seguire attraverso i bridge della rete
 - INFO: contiene i dati veri e propri
 - FCS: contiene un valore di controllo calcolato mediante un algoritmo CRC.
 - FS: posto dopo l'ED (non coperto dal CRC), viene aggiornato lungo il percorso per indicare se il destinatario ha riconosciuto l'indirizzo (AR) e copiato il frame (FC).
 
-La frame inviata, percorrerà tutto l’anello fino a tornare alla stazione trasmittente che avrà il compito di estrarla dal ring, e reinserire il token nel caso in cui non ha più nulla da trasmettere oppure è scaduto il **THT** (Token Holding time), e dunque deve necessariamente passare il token.
+Il frame inviato, percorrerà tutto l’anello fino a tornare alla stazione trasmittente che avrà il compito di estrarlo dal ring, e reinserire il token nel caso in cui non ha più nulla da trasmettere oppure è scaduto il **THT** (Token Holding Time), e dunque deve necessariamente passare il token.
 
 ## Monitor Station
 
@@ -208,7 +209,7 @@ Per ogni anello vi è una stazione che monitora il funzionamento del ring. Se ta
 
 ## Valutazione delle prestazioni
 
-Vengono valutate le prestazioni del protocollo, con particolare determinazione del massimo throughput ottenibile. A tal fine viene introdotto il cosidetto fattore $a$, definito come:
+Vengono valutate le prestazioni del protocollo, con particolare determinazione del massimo throughput ottenibile. A tal fine viene introdotto il cosiddetto fattore $a$, definito come:
 
 $$a=\frac{\text{tempo di propagazione}}{\text{tempo di trasmissione}}$$
 
@@ -216,7 +217,7 @@ Il fattore $a$ indica la lunghezza del mezzo di trasmissione espressa in messagg
 
 Si possono avere due casi:
 
-- Se $a<1$, normalizzo il tempo rispetto al tempo di trasmissione. Assumento che il tempo di trasmissione di un pacchetto è pari a $1$, la sequenza di eventi è:
+- Se $a<1$, normalizzo il tempo rispetto al tempo di trasmissione. Assumendo che il tempo di trasmissione di un pacchetto è pari a $1$, la sequenza di eventi è:
 	1. La stazione 1 inizia a trasmettere nell’istante $t_0$.
 	2. La stazione 2 inizia a ricevere all’istante $t_0+a$.
 	3. La trasmissione è completata nell’istante $t_0+1$.
@@ -258,7 +259,7 @@ $S$ rappresenta dunque la funzione di tempo che è spesa dal sistema per trasmet
 
 Ricordando che il tempo è normalizzato, cioè il tempo di trasmissione del pacchetto è unitario, mentre il tempo di propagazione è indicato con $a$:
 
-Sia $a>1$, la stazione trasmette il pacchetto nell'istante $t_0$, inizia a ricevere all'istante $t_0+a$, e completa la trasmissione all'instante $t_0+1$. La stazione quindi ementte un nuovo token, che richiede un tempo pari ad $\frac{a}{N}$ per raggiungere la stazione successiva. Un ciclo richiede un tempo pari a:
+Sia $a>1$, la stazione trasmette il pacchetto nell'istante $t_0$, inizia a ricevere all'istante $t_0+a$, e completa la trasmissione all'instante $t_0+1$. La stazione quindi emette un nuovo token, che richiede un tempo pari ad $\frac{a}{N}$ per raggiungere la stazione successiva. Un ciclo richiede un tempo pari a:
 
 $$C = 1 + \frac{a}{N} \quad \Longrightarrow \quad S = \frac{1}{1+\frac{a}{N}}$$
 
@@ -284,11 +285,11 @@ RTP  è un protocollo e rappresenta un valido supporto per il trasferimento di d
 4. monitoring
 
 Le applicazioni tipicamente pongono RTP sopra UDP. Il trasferimento di dati verso molteplici destinazioni avviene con una distribuzione multicast.
-E' da notare che questo protocollo non prevede **nessun meccanismo che assicuri una corretta trasmissione** o che garantisca la qualità del servizio, in quanto questo e' compito degli strati più bassi. Inoltre **non si interessa direttamente di un errato ordine di consegna** dei pacchetti. I numeri di sequenza inclusi da RTP permettono al ricevente di ricostruire la sequenza.
+È da notare che questo protocollo non prevede **nessun meccanismo che assicuri una corretta trasmissione** o che garantisca la qualità del servizio, in quanto questo e' compito degli strati più bassi. Inoltre **non si interessa direttamente di un errato ordine di consegna** dei pacchetti. I numeri di sequenza inclusi da RTP permettono al ricevente di ricostruire la sequenza.
 
 Lo standard è diviso in due parti strettamente legate:
 
-1. Realtime Transport Protocol (RTP): per trasportare i dati con proprietà temporali;
+1. Real Time Transport Protocol (RTP): per trasportare i dati con proprietà temporali;
 2. RTP Control Protocol (RTCP): per monitorare la qualità del servizio e fornire informazioni sui partecipanti di una sessione.
 
 \begin{figure}[H]
@@ -321,7 +322,7 @@ Lo standard è diviso in due parti strettamente legate:
 
 ## Esempi d'impiego
 
-In una conferenza audio/video entrami i media sono trasmessi come sessioni RTP separate e i pacchetti RTCP relativi usano due differenti coppie di porte UDP. Le sessioni RTP audio e video non sono perciò accoppiate tra loro per permettere ai partecipanti di ricevere soltanto uno dei due media a loro scelta. Nonostante questo è possibile sincronizzare il playback usando le informazioni di temporizzazione trasportate nei pacchetti RTCP.
+In una conferenza audio/video entrambi i media sono trasmessi come sessioni RTP separate e i pacchetti RTCP relativi usano due differenti coppie di porte UDP. Le sessioni RTP audio e video non sono perciò accoppiate tra loro per permettere ai partecipanti di ricevere soltanto uno dei due media a loro scelta. Nonostante questo è possibile sincronizzare il playback usando le informazioni di temporizzazione trasportate nei pacchetti RTCP.
 
 \begin{figure}[H]
 \centering
@@ -438,7 +439,7 @@ In una conferenza audio/video entrami i media sono trasmessi come sessioni RTP s
 \end{tikzpicture}
 \end{figure}
 
-Ogni partecipante invia i dati audio in pacchetti da $20ms$ di durata con un header RTP in cui è indicata la codifica usata per l'audio. Il payload type può cambiare durante la conferenza per reagire ad esempio ad un calo di banda.
+Ogni partecipante invia i dati audio in pacchetti da $20 ms$ di durata con un header RTP in cui è indicata la codifica usata per l'audio. Il payload type può cambiare durante la conferenza per reagire ad esempio ad un calo di banda.
 
 ## Protocollo di trasporto (RTP)
 
@@ -520,7 +521,7 @@ L'RTP Control Protocol è basato sulla trasmissione periodica dei pacchetti di c
 L'RTCP ha 4 funzioni:
 
 1. controllo qualità della trasmissione dati
-2. assegna CNAME (codice univo assegnato ad ogni mittente in modo da riconoscerlo anche nel caso di un cambio di codice sessione)
+2. assegna CNAME (codice univoco assegnato ad ogni mittente in modo da riconoscerlo anche nel caso di un cambio di codice sessione)
 3. regolazione del traffico
 4. gestione conferenze aperte (opzionale)
 
@@ -538,7 +539,7 @@ Ogni pacchetto è costituito da una prima parte fissa e da una seconda variabile
 
 RTP è un protocollo progettato per sessioni che vanno da pochi a migliaia di partecipanti, quindi non solo per servizi di videoconferenza ma anche per servizi di video on demand, o trasmissioni “TV” su Internet. Non stupisce quindi l’attenzione che viene data al controllo della banda impiegata.
 
-Prima di tutto va notato che la banda impiegata dalle trasmissioni audio sono auto limitate perché in generale parla un solo interlocutore alla volta. Per quanto riguarda il traffico video, esso cresce con il numero dei partecipanti, ma si suppone che in una conferenza il numero dei partecipanti sia limitato mentre in una trasmissione TV, la sorgente video è una sola. Si conclude quindi che anche il traffico video è auto limitato.
+Prima di tutto va notato che la banda impiegata dalle trasmissioni audio sono autolimitate perché in generale parla un solo interlocutore alla volta. Per quanto riguarda il traffico video, esso cresce con il numero dei partecipanti, ma si suppone che in una conferenza il numero dei partecipanti sia limitato mentre in una trasmissione TV, la sorgente video è una sola. Si conclude quindi che anche il traffico video è autolimitato.
 
 \begin{figure}[htbp]
 \centering
@@ -622,7 +623,7 @@ La scarsa diffusione delle VANET rappresenta ancora una delle principali sfide, 
 
 ## Routing
 
-Nelle VANET uno degli aspetti piu importanti è il routing, ovvero il processo che permette ai veicoli di scambiarsi informazioni ed individuare il percorso migliore per farlo.
+Nelle VANET uno degli aspetti più importanti è il routing, ovvero il processo che permette ai veicoli di scambiarsi informazioni ed individuare il percorso migliore per farlo.
 
 Inizialmente si è cercato di adattare protocolli già utilizzati, come AODV (Ad-hoc On-demand Distance Vector) e DSR (Dynamic Source Routing). Questi protocolli si basano sulle informazioni relative ai collegamenti tra i nodi della rete e vengono quindi definiti *topology-based*. Il loro funzionamento è adatto alle reti veicolari perché sono caratterizzate da auto-organizzazione e capacità di gestire autonomamente le comunicazioni.
 
