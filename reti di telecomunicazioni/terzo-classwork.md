@@ -194,6 +194,7 @@ Una stazione che rileva il token ed ha qualcosa da trasmettere, verifica che il 
 - RI: è un campo opzionale che può ranggiungere i 30 byte e viene utilizzato quando il mittente specifica il percorso che il frame deve seguire attraverso i bridge della rete
 - INFO: contiene i dati veri e propri
 - FCS: contiene un valore di controllo calcolato mediante un algoritmo CRC.
+- FS: posto dopo l'ED (non coperto dal CRC), viene aggiornato lungo il percorso per indicare se il destinatario ha riconosciuto l'indirizzo (AR) e copiato il frame (FC).
 
 La frame inviata, percorrerà tutto l’anello fino a tornare alla stazione trasmittente che avrà il compito di estrarla dal ring, e reinserire il token nel caso in cui non ha più nulla da trasmettere oppure è scaduto il **THT** (Token Holding time), e dunque deve necessariamente passare il token.
 
@@ -621,7 +622,7 @@ La scarsa diffusione delle VANET rappresenta ancora una delle principali sfide, 
 
 ## Routing
 
-Nelle VANET uno degli aspetti piu importanti è il routing, ovvero il rpocesso che permette ai veicoli di scambiarsi informazioni ed individuare il percorso migliore per farlo.
+Nelle VANET uno degli aspetti piu importanti è il routing, ovvero il processo che permette ai veicoli di scambiarsi informazioni ed individuare il percorso migliore per farlo.
 
 Inizialmente si è cercato di adattare protocolli già utilizzati, come AODV (Ad-hoc On-demand Distance Vector) e DSR (Dynamic Source Routing). Questi protocolli si basano sulle informazioni relative ai collegamenti tra i nodi della rete e vengono quindi definiti *topology-based*. Il loro funzionamento è adatto alle reti veicolari perché sono caratterizzate da auto-organizzazione e capacità di gestire autonomamente le comunicazioni.
 
