@@ -1023,6 +1023,14 @@ Un'altra caratteristica importante riguarda il Wildcard BSSID, un identificativo
 
 In conclusione, IEEE 802.11p permette di adattare le comunicazioni Wi-Fi alle esigenze delle reti veicolari, riducendo i tempi di accesso al canale e consentendo lo scambio rapido di informazioni tra veicoli. La modalità WAVE e l'utilizzo del Wildcard BSSID rendono inoltre possibile la diffusione di messaggi di sicurezza anche al di fuori dei singoli gruppi di comunicazione, contribuendo a migliorare l'efficienza e l'affidabilità delle comunicazioni V2V.
 
+## Cache e distribuzione dei contenuti
+
+La cache è una memoria temporanea, più piccola ma più veloce e meno onerosa rispetto alla memoria principale, trasparente al software e utilizzata per servire rapidamente i dati già richiesti, riducendo il carico sulla sorgente e sulla rete. Quando la memoria principale viene aggiornata senza passare dalla cache, nascono problemi di coerenza, gestiti tramite validazione con la sorgente (es. proxy HTTP) o scadenza a tempo (es. DNS), oltre a politiche di rimpiazzamento, indicizzazione per indirizzo o nome e, in alcuni casi, gestione delle scritture (come nella cache tra CPU e RAM).
+
+Nelle reti veicolari tradizionali, l’assenza di cache negli Access Point e l’elevata mobilità dei veicoli rendono problematico il recupero dei file da origini remote: le connessioni WiFi sono brevi (pochi secondi in ambito urbano), intermittenti (con pause di minuti) e soggette a un alto tasso di perdita (spesso intorno al 20%), mentre i server d’origine presuppongono connessioni end-to-end stabili. Per superare questi limiti, l’infrastruttura CDCI (Content Distribution Community Infrastructure) affianca a ciascun Access Point un File Server locale con cache interna, rinunciando a gerarchie classiche (come il Web caching tradizionale) incompatibili con la breve durata dei contatti.
+
+Sfruttando interessi condivisi all’interno di una comunità veicolare (es. info sul traffico o video locali), la CDCI riduce banda, latenza e traffico verso Internet. Un Content Manager (CM) centralizzato raccoglie statistiche di accesso, popolarità, dimensioni dei file e modelli di mobilità per calcolare periodicamente un’allocazione ottimale entro i vincoli di spazio e tempo di contatto, usando codici a cancellazione (erasure codes) per distribuire blocchi codificati e massimizzare la probabilità di completare il download a ogni passaggio sotto un Access Point. Pur escludendo la comunicazione diretta V2V per motivi pratici, di sicurezza, privacy e assenza di incentivi collaborativi tra nodi, questo approccio semplifica la gestione ma limita le prestazioni rispetto allo scambio cooperativo di frammenti tra veicoli.
+
 ---
 
 # References
