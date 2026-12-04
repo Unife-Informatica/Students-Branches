@@ -39,9 +39,9 @@ Il processo di trasmissione dei dati opera come segue:
 3. il frame passa da una macchina all'altra. Ogni computer controlla l'indirizzo del destinatario. Se non è il destinatario inoltra il pacchetto al computer successivo.
 4. quando il pacchetto raggiunge il computer destinatario, quest'ultimo copia i dati e modifica il frame per segnalare che il messaggio è stato ricevuto e copiato.
 5. il pacchetto continua a circolare fino a raggiungere nuovamente il computer che lo aveva inviato. Il mittente controlla i bit di stato per verificare se il destinatario ha ricevuto e copiato correttamente il messaggio.
-6. il mittente rimuove i dati e lo rende nuovamente disponibile.
+6. il mittente rimuove il frame e rilascia il token libero.
 
-Tutto questo meccanismo è supervisionato da una stazione detta **Active Monitor** che ha il compito di risolvere eventuali situazioni anomale.
+Tutto questo meccanismo è supervisionato da una stazione detta **Monitor Station** che ha il compito di risolvere eventuali situazioni anomale.
 
 L'interfaccia sul ring delle stazioni può operare in due modalità:
 
@@ -259,11 +259,11 @@ $S$ rappresenta dunque la funzione di tempo che è spesa dal sistema per trasmet
 
 Ricordando che il tempo è normalizzato, cioè il tempo di trasmissione del pacchetto è unitario, mentre il tempo di propagazione è indicato con $a$:
 
-Sia $a>1$, la stazione trasmette il pacchetto nell'istante $t_0$, inizia a ricevere all'istante $t_0+a$, e completa la trasmissione all'instante $t_0+1$. La stazione quindi emette un nuovo token, che richiede un tempo pari ad $\frac{a}{N}$ per raggiungere la stazione successiva. Un ciclo richiede un tempo pari a:
+Sia $a<1$, la stazione trasmette il pacchetto nell'istante $t_0$, inizia a ricevere all'istante $t_0+a$, e completa la trasmissione all'istante $t_0+1$. La stazione quindi emette un nuovo token, che richiede un tempo pari ad $\frac{a}{N}$ per raggiungere la stazione successiva. Un ciclo richiede un tempo pari a:
 
 $$C = 1 + \frac{a}{N} \quad \Longrightarrow \quad S = \frac{1}{1+\frac{a}{N}}$$
 
-Sia $a<1$, la stazione trasmette nell’istante $t_0$, completa la trasmissione all’istante $t_0+1$, e riceve il pacchetto spedito all’istante $t_0+a$. A questo punto, emette il token che raggiungerà la stazione successiva dopo un tempo pari ad $\frac{a}{N}$. Il tempo di ciclo è dunque:
+Sia $a>1$, la stazione trasmette nell’istante $t_0$, completa la trasmissione all’istante $t_0+1$, e riceve il pacchetto spedito all’istante $t_0+a$. A questo punto, emette il token che raggiungerà la stazione successiva dopo un tempo pari ad $\frac{a}{N}$. Il tempo di ciclo è dunque:
 
 $$C=a+\frac{a}{N} \quad \Longrightarrow \quad S=\frac{1}{a\big(1+\frac{1}{N}\big)}$$
 
