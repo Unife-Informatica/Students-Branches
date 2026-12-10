@@ -19,3 +19,6 @@ prog
 
 # python
 __pycache__/
+
+# architettura dei servizi internet
+build/
