@@ -1,0 +1,7 @@
+Si realizzi, utilizzando la socket API e il framework libcnunife, un'applicazione distribuita Client/Server con riuso della connessione (connreuse) che permetta di cercare una stringa (pattern) all'interno di un file di testo presente sul server.
+Il Client riceve hostname e porta da riga di comando (./rgrep hostname porta) e, ciclicamente:
+1. Chiede all'utente il nome del file sul server (se l'utente inserisce . oppure EOF, il Client chiude la connessione e termina).
+2. Chiede all'utente la stringa da cercare.
+3. Invia la richiesta al Server e stampa a video le righe trovate (con numero di riga), finché il Server non segnala il termine della risposta.
+Il Server (concorrente multi-processo in Unix/C) riceve i due parametri, esegue il comando grep -n <stringa> <file> redirigendo sia lo standard output che lo standard error verso il Client, e al termine segnala la fine della risposta senza chiudere la connessione.
+Si realizzino il Server in Unix/C e il Client sia in Unix/C che in Java.
