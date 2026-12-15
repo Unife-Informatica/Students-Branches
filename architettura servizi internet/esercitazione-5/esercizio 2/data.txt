@@ -1,0 +1,11 @@
+
+mario.rossi@gmail.com;La Repubblica;2024-01-15
+mario.rossi@gmail.com;Corriere della Sera;2024-02-10
+mario.rossi@gmail.com;La Stampa;2024-03-20
+luigi.verdi@gmail.com;Il Sole 24 Ore;2024-01-05
+luigi.verdi@gmail.com;La Repubblica;2024-04-12
+anna.bianchi@gmail.com;Il Messaggero;2024-02-18
+anna.bianchi@gmail.com;Corriere della Sera;2024-05-22
+mario.rossi@gmail.com;Il Fatto Quotidiano;2024-06-30
+giulia.neri@gmail.com;La Stampa;2024-03-11
+giulia.neri@gmail.com;Il Giornale;2024-07-14
